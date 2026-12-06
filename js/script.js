@@ -71,7 +71,18 @@
     offerDialog.addEventListener("click", (event) => {
       if (event.target === offerDialog) offerDialog.close();
     });
-    window.setTimeout(() => offerDialog.showModal(), 850);
+    document
+      .querySelectorAll('a[href="#booking"]:not([data-close-offer])')
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (offerDialog.open) return;
+          event.preventDefault();
+          offerDialog.showModal();
+        });
+      });
+    window.setTimeout(() => {
+      if (!offerDialog.open) offerDialog.showModal();
+    }, 850);
   }
 
   const toggle = document.querySelector(".menu-toggle");
