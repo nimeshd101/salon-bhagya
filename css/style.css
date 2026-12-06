@@ -1679,6 +1679,12 @@ h2 em {
   }
 }
 
+@media (max-width: 1100px) {
+  .booking-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .site-header {
     padding-inline: 24px;
@@ -1718,7 +1724,7 @@ h2 em {
     gap: 5%;
   }
   .booking-section {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     padding-inline: 4vw;
   }
@@ -1730,6 +1736,25 @@ h2 em {
   }
   .contact-branches-inner {
     gap: 5%;
+  }
+}
+
+@media (max-width: 780px) {
+  .booking-section {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+  .booking-offer {
+    align-items: center;
+  }
+  .booking-offer-trigger {
+    width: auto;
+    height: auto;
+  }
+  .booking-offer-poster {
+    width: auto;
+    height: auto;
+    max-height: 520px;
   }
 }
 
