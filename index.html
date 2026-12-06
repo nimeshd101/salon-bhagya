@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3B1636" />
+    <meta
+      name="description"
+      content="Salon Bhagya Unisex — hair, skin, body, hands, feet and bridal beauty care at Angoda and Pelawatta, Sri Lanka."
+    />
+    <title>Salon Bhagya Unisex | Beauty, thoughtfully done</title>
+    <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <dialog class="offer-dialog" aria-labelledby="offer-title">
+      <button
+        class="offer-close"
+        type="button"
+        aria-label="Close current offer"
+      >
+        ×
+      </button>
+      <div class="offer-popup-layout">
+        <img
+          class="offer-poster"
+          src="assets/images/christmasOffers-poster.jpg"
+          alt="Christmas offer: 15% off beauty services, 20% off hair services, and a free haircut through December 31, 2026."
+        />
+        <div class="offer-copy">
+          <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+          <h2 id="offer-title">A December<br /><em>treat.</em></h2>
+          <p>
+            Enjoy 15% off beauty services, 20% off hair services, and a free
+            haircut at our Pelawatta and Angoda branches.
+          </p>
+          <p class="offer-validity">Offer valid through December 31, 2026.</p>
+          <a class="button" href="#booking" data-close-offer
+            >Book this offer <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </dialog>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Salon Bhagya Unisex home">
+        <img
+          src="assets/logo/logo.png"
+          alt="Salon Bhagya Unisex Logo"
+          class="brand-logo-img"
+        />
+        <span class="brand-name">Salon Bhagya <small>UNISEX</small></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open menu"
+      >
+        <span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact us</a>
+        <a href="#locations">Locations</a>
+        <a class="button button-small" href="#booking">
+          <svg
+            class="santa-hat-icon"
+            aria-hidden="true"
+            viewBox="0 0 32 24"
+            focusable="false"
+          >
+            <path
+              fill="#8f2638"
+              d="M5 17C8 8 15 3 24 2c-2 6 0 11 5 15H5Z"
+            />
+            <path
+              fill="#fff"
+              d="M4 16h21a4 4 0 0 1 4 4v2H5a3 3 0 1 1-1-6Z"
+            />
+            <circle cx="25" cy="3" r="3" fill="#fff" />
+          </svg>
+          Book now <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <div
+      class="seasonal-ticker"
+      role="note"
+      aria-label="Festive season at Salon Bhagya"
+    >
+      <div class="seasonal-track" aria-hidden="true">
+        <span>
+          FESTIVE SPARKLE <span aria-hidden="true">✦</span> MAKE TIME FOR YOUR
+          HOLIDAY LOOK <span aria-hidden="true">✦</span> SEASON'S GREETINGS FROM
+          SALON BHAGYA
+        </span>
+        <span>
+          FESTIVE SPARKLE <span aria-hidden="true">✦</span> MAKE TIME FOR YOUR
+          HOLIDAY LOOK <span aria-hidden="true">✦</span> SEASON'S GREETINGS FROM
+          SALON BHAGYA
+        </span>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR BEAUTY, YOUR WAY</p>
+          <h1>A little time<br />for <em>yourself.</em></h1>
+          <p class="hero-intro">
+            Thoughtful hair, skin and beauty care for every day — and every
+            occasion.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#booking"
+              >Make an appointment <span aria-hidden="true">↗</span></a
+            >
+            <a class="text-link" href="#services"
+              >Explore our services <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="rating-badge">
+            <span class="stars" aria-label="5 stars">★★★★★</span>
+            <span
+              ><strong>4.9</strong> Google rating<br /><small
+                >Across both branches</small
+              ></span
+            >
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Salon atmosphere">
+          <div class="hero-arch">
+            <video
+              class="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/images/inside.jpg"
+              aria-label="Salon Bhagya Intro Video"
+            >
+              <source src="assets/videos/salonIntro.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="hero-video-fallback" aria-hidden="true">
+              <img src="assets/images/inside.jpg" alt="" />
+              <span class="fallback-label">A moment<br />to feel good</span>
+            </div>
+          </div>
+          <div class="hero-floating-photo hero-photo-one" aria-hidden="true">
+            <img src="assets/images/bridal1.jpg" alt="" />
+            <img src="assets/images/bridalshoot1.jpg" alt="" />
+            <img src="assets/images/b3a.jpg" alt="" />
+          </div>
+          <div class="hero-floating-photo hero-photo-two" aria-hidden="true">
+            <img src="assets/images/working1.jpg" alt="" />
+            <img src="assets/images/wedding1.jpg" alt="" />
+            <img src="assets/images/b1b.jpg" alt="" />
+          </div>
+          <div class="hero-note">
+            <span class="note-dot"></span> Two locations in Sri Lanka
+          </div>
+          <span class="hero-spark" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="hero-bottom">
+          <span>HAIR · SKIN · BEAUTY</span>
+          <span>AVISSAWELLA ROAD &amp; PELAWATTA</span>
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="Our approach">
+        <p>Beauty is personal. <em>We make space for yours.</em></p>
+        <span class="strip-flower" aria-hidden="true">✳</span>
+      </section>
+
+      <section class="section services-section" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE MENU</p>
+            <h2>Care for every<br /><em>side of you.</em></h2>
+          </div>
+          <p class="section-aside">
+            From a fresh cut to a day made for celebrating, find the care that
+            feels right for you.
+          </p>
+        </div>
+        <div class="service-video-banner">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/images/working2.jpg"
+            aria-hidden="true"
+          >
+            <source src="assets/videos/salonServices3.mp4" type="video/mp4" />
+          </video>
+          <div class="service-video-copy">
+            <p class="eyebrow">A LITTLE TIME, JUST FOR YOU</p>
+            <h3>Your moment.<br /><em>Your style.</em></h3>
+            <a class="button button-light" href="#booking"
+              >Find your service <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card service-hair">
+            <div class="service-card-media">
+              <img
+                src="assets/images/normal,work2.jpg"
+                alt="Salon Bhagya men's haircut and styling"
+                loading="lazy"
+              />
+              <span class="service-index">01 / HAIR</span>
+              <span class="service-icon" aria-hidden="true">〰</span>
+            </div>
+            <div class="service-card-content">
+              <h3>Hair</h3>
+              <p>Ladies’ and gents’ cuts, colour and keratin treatments.</p>
+              <a href="#booking" class="card-link" data-service="Hair"
+                >Explore hair <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="service-card service-skin">
+            <div class="service-card-media">
+              <img
+                src="assets/images/working1.jpg"
+                alt="Client relaxing during a facial treatment"
+                loading="lazy"
+              />
+              <span class="service-index">02 / SKIN + BODY</span>
+              <span class="service-icon" aria-hidden="true">◌</span>
+            </div>
+            <div class="service-card-content">
+              <h3>Skin &amp; body</h3>
+              <p>Sothys facials and skin polishing to make time for you.</p>
+              <a href="#booking" class="card-link" data-service="Skin and body"
+                >Explore skin &amp; body <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="service-card service-hands">
+            <div class="service-card-media">
+              <div class="service-card-image-pair">
+                <img
+                  src="assets/images/hand&amp;feet1.jpg"
+                  alt="Salon Bhagya applying a moisturizing foot treatment"
+                  loading="lazy"
+                />
+                <img
+                  src="assets/images/hand&amp;feet2.jpg"
+                  alt="Salon Bhagya providing an exfoliating pedicure"
+                  loading="lazy"
+                />
+              </div>
+              <span class="service-index">03 / HANDS + FEET</span>
+              <span class="service-icon" aria-hidden="true">✳</span>
+            </div>
+            <div class="service-card-content">
+              <h3>Hands &amp; feet</h3>
+              <p>Manicure, pedicure and a jelly pedicure experience.</p>
+              <a href="#booking" class="card-link" data-service="Hands and feet"
+                >Explore hands &amp; feet <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="service-card service-bridal">
+            <div class="service-card-media">
+              <div class="service-card-image-pair">
+                <img
+                  src="assets/images/b1a.jpg"
+                  alt="Bridal makeup close-up by Salon Bhagya"
+                  loading="lazy"
+                />
+                <img
+                  src="assets/images/b2a.jpg"
+                  alt="A second bridal makeup look by Salon Bhagya"
+                  loading="lazy"
+                />
+              </div>
+              <span class="service-index">04 / BRIDAL</span>
+              <span class="service-icon" aria-hidden="true">✧</span>
+            </div>
+            <div class="service-card-content">
+              <h3>Bridal &amp; Makeup</h3>
+              <p>Bridal dressing and makeup for the moments you’ll remember.</p>
+              <a
+                href="#booking"
+                class="card-link"
+                data-service="Bridal and makeup"
+                >Explore bridal <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="work-section" id="work">
+        <div class="work-heading">
+          <div>
+            <p class="eyebrow">A CLOSER LOOK</p>
+            <h2>See the <em>work.</em></h2>
+          </div>
+          <p>Little details, lovely transformations from Salon Bhagya.</p>
+        </div>
+        <div class="video-grid">
+          <article class="work-video-card">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/images/working1.jpg"
+              aria-label="Salon Bhagya Hair and Styling Video"
+            >
+              <source src="assets/videos/salonServices.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="work-caption">
+              <span>01 — HAIR &amp; STYLING SHOWCASE</span
+              ><span>Salon Bhagya ↗</span>
+            </div>
+          </article>
+          <article class="work-video-card">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/images/bridal1.jpg"
+              aria-label="Salon Bhagya Bridal and Beauty Video"
+            >
+              <source src="assets/videos/SalonServices2.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <div class="work-caption">
+              <span>02 — BEAUTY &amp; BRIDAL DRESSING</span
+              ><span>Made for your moment ↗</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section gallery-section">
+        <div class="gallery-heading">
+          <p class="eyebrow">SALON BHAGYA, IN MOMENTS</p>
+          <h2>A little <em>inspiration.</em></h2>
+          <p>Click any photo to view it up close.</p>
+        </div>
+        <div class="gallery-grid" aria-label="Salon photo gallery">
+          <button
+            class="gallery-tile tile-one"
+            data-gallery="assets/images/normal,work1.jpg"
+            data-alt="Long curled bridal hairstyle"
+            aria-label="View long curled bridal hairstyle"
+          ></button>
+          <button
+            class="gallery-tile tile-two"
+            data-gallery="assets/images/normal,work10b.jpg"
+            data-alt="Soft waves styled from the back"
+            aria-label="View soft waves styled from the back"
+          ></button>
+          <button
+            class="gallery-tile tile-three"
+            data-gallery="assets/images/normal,work11.jpg"
+            data-alt="Defined curls hairstyle"
+            aria-label="View defined curls hairstyle"
+          ></button>
+          <button
+            class="gallery-tile tile-four"
+            data-gallery="assets/images/normal,work12.jpg"
+            data-alt="Long glossy black hair styling"
+            aria-label="View long glossy black hair styling"
+          ></button>
+          <button
+            class="gallery-tile tile-five"
+            data-gallery="assets/images/normal,work13.jpg"
+            data-alt="Long curled hairstyle with bridal makeup"
+            aria-label="View long curled hairstyle with bridal makeup"
+          ></button>
+          <button
+            class="gallery-tile tile-six"
+            data-gallery="assets/images/normal,work14.jpg"
+            data-alt="Long layered haircut and styling"
+            aria-label="View long layered haircut and styling"
+          ></button>
+          <button
+            class="gallery-tile tile-seven"
+            data-gallery="assets/images/normal,work15.jpg"
+            data-alt="Blonde men's haircut and beard styling"
+            aria-label="View blonde men's haircut and beard styling"
+          ></button>
+          <button
+            class="gallery-tile tile-eight"
+            data-gallery="assets/images/normal,work16.jpg"
+            data-alt="Men's haircut and styling"
+            aria-label="View men's haircut and styling"
+          ></button>
+          <button
+            class="gallery-tile tile-nine"
+            data-gallery="assets/images/normal,work17.jpg"
+            data-alt="Long curls and makeup styling"
+            aria-label="View long curls and makeup styling"
+          ></button>
+          <button
+            class="gallery-tile tile-ten"
+            data-gallery="assets/images/normal,work4.jpg"
+            data-alt="Long straight hair with red highlights"
+            aria-label="View long straight hair with red highlights"
+          ></button>
+          <button
+            class="gallery-tile tile-eleven"
+            data-gallery="assets/images/normal,work6.jpg"
+            data-alt="Brown balayage and layered haircut"
+            aria-label="View brown balayage and layered haircut"
+          ></button>
+          <button
+            class="gallery-tile tile-twelve"
+            data-gallery="assets/images/normal,work8.jpg"
+            data-alt="Long curls with side-part styling"
+            aria-label="View long curls with side-part styling"
+          ></button>
+        </div>
+        <dialog class="lightbox" aria-label="Gallery image">
+          <button class="lightbox-close" type="button" aria-label="Close image">
+            ×
+          </button>
+          <img src="" alt="" />
+          <p class="lightbox-caption"></p>
+        </dialog>
+      </section>
+
+      <section class="numbers-section" id="about">
+        <div class="numbers-inner">
+          <div class="numbers-copy">
+            <p class="eyebrow">THE BHAGYA EXPERIENCE</p>
+            <h2>Good care.<br /><em>Good people.</em></h2>
+            <p>
+              Beauty should feel as good as it looks. Come as you are, and let’s
+              find what works for you.
+            </p>
+            <a class="button button-light" href="#booking"
+              >Come say hello <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <strong>4.9</strong><span>Google rating<br />Angoda</span>
+            </div>
+            <div class="stat">
+              <strong>1,612</strong><span>Google reviews<br />Angoda</span>
+            </div>
+            <div class="stat">
+              <strong>4.9</strong><span>Google rating<br />Pelawatta</span>
+            </div>
+            <div class="stat">
+              <strong>2,024</strong><span>Google reviews<br />Pelawatta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reviews-section">
+        <div class="reviews-heading">
+          <p class="eyebrow">KIND WORDS, SHARED</p>
+          <h2>What guests <em>appreciate.</em></h2>
+          <p>Highlights from clients who visit Salon Bhagya Unisex.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <p>
+              Friendly staff, clean ambience, and great attention to detail for
+              both hair and skin care.
+            </p>
+            <span class="review-source"
+              >CLIENT EXPERIENCE · ANGODA &amp; PELAWATTA</span
+            >
+          </article>
+          <article class="review-card">
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <p>
+              Bridal and event styling feels calm, well-planned, and tailored to
+              what suits you best.
+            </p>
+            <span class="review-source">BRIDAL &amp; OCCASIONS</span>
+          </article>
+          <article class="review-card">
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <p>
+              Easy to book, welcoming team, and consistent service across both
+              branches.
+            </p>
+            <span class="review-source">REGULAR GUESTS</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="booking-section" id="booking">
+        <div class="booking-intro">
+          <p class="eyebrow">YOUR NEXT GOOD-HAIR DAY</p>
+          <h2>Let’s make<br /><em>a plan.</em></h2>
+          <p>
+            Tell us what you’re looking for. We’ll open WhatsApp with your
+            details ready to send.
+          </p>
+          <div class="booking-contact">
+            <span>Prefer to call?</span>
+            <a href="tel:+94777184568">077 718 4568 ↗</a>
+          </div>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-row">
+            <label for="name"
+              >Your name <span>*</span>
+              <input
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="Name"
+                minlength="2"
+              />
+            </label>
+            <label for="branch"
+              >Choose a branch <span>*</span>
+              <select id="branch" name="branch" required>
+                <option value="">Select a location</option>
+                <option>Angoda — Avissawella Rd</option>
+                <option>Pelawatta — Battaramulla - Pannipitiya Rd</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="service"
+              >Service <span>*</span>
+              <select id="service" name="service" required>
+                <option value="">What are you interested in?</option>
+                <option>Hair</option>
+                <option>Skin and body</option>
+                <option>Hands and feet</option>
+                <option>Bridal and makeup</option>
+              </select>
+            </label>
+            <label for="day"
+              >Preferred day <span class="optional">OPTIONAL</span>
+              <input id="day" name="day" type="date" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="time"
+              >Preferred time <span class="optional">OPTIONAL</span>
+              <input id="time" name="time" type="time" />
+            </label>
+            <label class="message-label" for="message"
+              >Anything else? <span class="optional">OPTIONAL</span>
+              <textarea
+                id="message"
+                name="message"
+                rows="2"
+                placeholder="A little more about what you have in mind"
+              ></textarea>
+            </label>
+          </div>
+          <p
+            class="form-error"
+            id="form-error"
+            role="alert"
+            aria-live="polite"
+          ></p>
+          <button class="button form-submit" type="submit">
+            Continue to WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-note">
+            Your message opens in WhatsApp for you to review and send.
+          </p>
+        </form>
+      </section>
+
+      <section class="section locations-section" id="locations">
+        <div class="locations-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR BHAGYA</p>
+            <h2>Two places.<br /><em>One warm welcome.</em></h2>
+          </div>
+          <p>Pick the location that’s easiest for you.</p>
+        </div>
+        <div class="locations-grid">
+          <article class="location-card">
+            <div class="map-frame">
+              <iframe
+                title="Map showing Salon Bhagya Angoda branch"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Avissawella%20Rd%2C%20Angoda%2010620%2C%20Sri%20Lanka&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              ></iframe>
+            </div>
+            <div class="location-info">
+              <div class="location-title">
+                <span class="location-number">01</span>
+                <h3>Angoda</h3>
+                <span class="location-rating">★ 4.9</span>
+              </div>
+              <p>Avissawella Rd, Angoda 10620<br /><span>Next to KFC</span></p>
+              <div class="location-actions">
+                <a
+                  class="button button-small"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Avissawella+Rd%2C+Angoda+10620%2C+Sri+Lanka"
+                  target="_blank"
+                  rel="noopener"
+                  >Get directions ↗</a
+                >
+                <a class="call-link" href="tel:+94777184568"
+                  >Call <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <div class="map-frame">
+              <iframe
+                title="Map showing Salon Bhagya Pelawatta branch"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=417%20Battaramulla%20-%20Pannipitiya%20Rd%2C%20Pelawatta%2C%20Sri%20Lanka&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              ></iframe>
+            </div>
+            <div class="location-info">
+              <div class="location-title">
+                <span class="location-number">02</span>
+                <h3>Pelawatta</h3>
+                <span class="location-rating">★ 4.9</span>
+              </div>
+              <p>417 Battaramulla - Pannipitiya Rd<br />Pelawatta</p>
+              <div class="location-actions">
+                <a
+                  class="button button-small"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=417+Battaramulla+-+Pannipitiya+Rd%2C+Pelawatta%2C+Sri+Lanka"
+                  target="_blank"
+                  rel="noopener"
+                  >Get directions ↗</a
+                >
+                <a class="call-link" href="tel:+94777184568"
+                  >Call <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand-contact">
+          <a class="brand footer-brand" href="#home">
+            <img
+              src="assets/logo/logo.png"
+              alt="Salon Bhagya Unisex Logo"
+              class="brand-logo-img"
+            />
+            <span class="brand-name">Salon Bhagya <small>UNISEX</small></span>
+          </a>
+          <div class="footer-contact">
+            <a href="contact.html">Contact us</a>
+            <ul class="social-links" aria-label="Social media">
+              <li>
+                <a
+                  href="https://wa.me/94777184568"
+                  target="_blank"
+                  rel="noopener"
+                  >WhatsApp</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://m.me/BhagyaSalon"
+                  target="_blank"
+                  rel="noopener"
+                  >Messenger</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/BhagyaSalon"
+                  target="_blank"
+                  rel="noopener"
+                  >Facebook</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Beauty, thoughtfully done.<br /><span
+            >Angoda · Pelawatta, Sri Lanka</span
+          >
+        </p>
+        <a href="#booking" class="button button-light button-small"
+          >Book your visit ↗</a
+        >
+      </div>
+      <div class="footer-meta">
+        <span class="copyright">© Salon Bhagya Unisex</span>
+        <p class="developer-credit">
+          Developed by <strong>Nimesh Dilshan</strong>
+        </p>
+      </div>
+    </footer>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/94777184568"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat with Salon Bhagya on WhatsApp"
+      ><svg
+        aria-hidden="true"
+        viewBox="0 0 32 32"
+        focusable="false"
+      ><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.4 10.4 0 1 1 16 26.1Zm5.7-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.2-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8 0 1.7 1.2 3.2 1.4 3.4.2.2 2.4 3.7 5.9 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.7-.4Z" /></svg>
+      <span>WhatsApp</span></a
+    >
+    <a class="page-up" href="#home" aria-label="Back to top">
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path d="m6 14 6-6 6 6M12 8v12" />
+      </svg>
+    </a>
+    <button
+      class="snow-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Turn snowfall on"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M8 4.3 12 6.6l4-2.3M8 19.7l4-2.3 4 2.3M4.7 10.1 8.7 12l-4 1.9M19.3 10.1 15.3 12l4 1.9"
+        />
+      </svg>
+      <span>Snowfall</span>
+      <span class="snow-toggle-status" aria-hidden="true">Off</span>
+    </button>
+    <div class="snowfall-layer" aria-hidden="true"></div>
+  </body>
+</html>

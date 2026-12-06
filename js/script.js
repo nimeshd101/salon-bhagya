@@ -1,0 +1,199 @@
+(() => {
+  const heroVideo = document.querySelector(".hero-video");
+  if (heroVideo) {
+    heroVideo.addEventListener("canplay", () => {
+      heroVideo.classList.add("is-ready");
+    });
+    heroVideo.addEventListener("error", () => {
+      heroVideo.classList.remove("is-ready");
+      heroVideo.hidden = true;
+    });
+  }
+
+  const pageUp = document.querySelector(".page-up");
+  if (pageUp) {
+    const updatePageUp = () => {
+      pageUp.classList.toggle("is-visible", window.scrollY > 400);
+    };
+    window.addEventListener("scroll", updatePageUp, { passive: true });
+    updatePageUp();
+  }
+
+  const snowToggle = document.querySelector(".snow-toggle");
+  const snowfallLayer = document.querySelector(".snowfall-layer");
+  if (snowToggle && snowfallLayer) {
+    const snowStatus = snowToggle.querySelector(".snow-toggle-status");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const defaultThemeColor = themeColor?.content;
+
+    for (let i = 0; i < 28; i += 1) {
+      const snowflake = document.createElement("span");
+      snowflake.className = "snowflake";
+      snowflake.style.setProperty("--flake-left", `${Math.random() * 100}%`);
+      snowflake.style.setProperty("--flake-top", `${Math.random() * 100}vh`);
+      snowflake.style.setProperty("--flake-size", `${3 + Math.random() * 4}px`);
+      snowflake.style.setProperty(
+        "--flake-duration",
+        `${8 + Math.random() * 9}s`,
+      );
+      snowflake.style.setProperty("--flake-delay", `${Math.random() * -16}s`);
+      snowflake.style.setProperty(
+        "--flake-drift",
+        `${Math.random() * 90 - 45}px`,
+      );
+      snowfallLayer.append(snowflake);
+    }
+
+    snowToggle.addEventListener("click", () => {
+      const enabled = snowToggle.getAttribute("aria-pressed") !== "true";
+      snowToggle.setAttribute("aria-pressed", String(enabled));
+      snowToggle.setAttribute(
+        "aria-label",
+        enabled ? "Turn snowfall off" : "Turn snowfall on",
+      );
+      if (snowStatus) snowStatus.textContent = enabled ? "On" : "Off";
+      document.body.classList.toggle("snow-mode", enabled);
+      snowfallLayer.classList.toggle("is-active", enabled);
+      if (themeColor && defaultThemeColor) {
+        themeColor.content = enabled ? "#F5FBFD" : defaultThemeColor;
+      }
+    });
+  }
+
+  const offerDialog = document.querySelector(".offer-dialog");
+  if (offerDialog) {
+    offerDialog
+      .querySelector(".offer-close")
+      ?.addEventListener("click", () => offerDialog.close());
+    offerDialog
+      .querySelector("[data-close-offer]")
+      ?.addEventListener("click", () => offerDialog.close());
+    offerDialog.addEventListener("click", (event) => {
+      if (event.target === offerDialog) offerDialog.close();
+    });
+    window.setTimeout(() => offerDialog.showModal(), 850);
+  }
+
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      nav.classList.toggle("open", open);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        nav.classList.remove("open");
+      });
+    });
+  }
+
+  // Load each gallery tile's background photo when available
+  document.querySelectorAll(".gallery-tile").forEach((tile) => {
+    const src = tile.dataset.gallery;
+    if (!src) return;
+    const image = new Image();
+    image.onload = () => {
+      tile.style.backgroundImage = `url("${src}")`;
+      tile.classList.add("has-image");
+    };
+    image.onerror = () => tile.classList.remove("has-image");
+    image.src = src;
+  });
+
+  // Lightbox modal for gallery tiles
+  const dialog = document.querySelector(".lightbox");
+  const lightboxImage = dialog?.querySelector("img");
+  const lightboxCaption = dialog?.querySelector(".lightbox-caption");
+
+  document.querySelectorAll(".gallery-tile").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const src = tile.dataset.gallery;
+      if (!src) return;
+      const image = new Image();
+      image.onload = () => {
+        if (!dialog || !lightboxImage) return;
+        lightboxImage.src = src;
+        lightboxImage.alt =
+          tile.dataset.alt || "Salon Bhagya gallery photograph";
+        if (lightboxCaption) {
+          lightboxCaption.textContent =
+            tile.dataset.alt || "Salon Bhagya Unisex";
+        }
+        dialog.showModal();
+      };
+      image.src = src;
+    });
+  });
+
+  dialog
+    ?.querySelector(".lightbox-close")
+    ?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener("close", () => {
+    if (lightboxImage) lightboxImage.src = "";
+  });
+
+  // Pre-select service when clicking a card link
+  document.querySelectorAll(".card-link[data-service]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const select = document.querySelector("#service");
+      if (select) select.value = link.dataset.service;
+    });
+  });
+
+  // WhatsApp booking form submission
+  const form = document.querySelector("#booking-form");
+  const error = document.querySelector("#form-error");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (error) error.textContent = "";
+
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const branch = String(data.get("branch") || "").trim();
+    const service = String(data.get("service") || "").trim();
+
+    if (name.length < 2) {
+      if (error)
+        error.textContent = "Please enter your name (at least 2 characters).";
+      form.elements.name.focus();
+      return;
+    }
+    if (!branch) {
+      if (error) error.textContent = "Please choose a branch.";
+      form.elements.branch.focus();
+      return;
+    }
+    if (!service) {
+      if (error) error.textContent = "Please choose a service.";
+      form.elements.service.focus();
+      return;
+    }
+
+    const fields = [
+      "Hello Salon Bhagya! I'd like to enquire about an appointment.",
+      `Name: ${name}`,
+      `Branch: ${branch}`,
+      `Service: ${service}`,
+      `Preferred day: ${String(data.get("day") || "").trim() || "Not specified"}`,
+      `Preferred time: ${String(data.get("time") || "").trim() || "Not specified"}`,
+      `Message: ${String(data.get("message") || "").trim() || "None"}`,
+    ];
+
+    window.open(
+      `https://wa.me/94777184568?text=${encodeURIComponent(fields.join("\n"))}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  });
+})();
