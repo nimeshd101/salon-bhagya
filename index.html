@@ -518,8 +518,7 @@
           <p class="eyebrow">YOUR NEXT GOOD-HAIR DAY</p>
           <h2>Let’s make <em>a plan.</em></h2>
           <p>
-            Tell us what you’re looking for. We’ll open WhatsApp with your
-            details ready to send.
+            Fill in your details, then choose WhatsApp or call to book.
           </p>
         </div>
         <form class="booking-form" id="booking-form" novalidate>
@@ -581,23 +580,34 @@
             role="alert"
             aria-live="polite"
           ></p>
-          <button class="button form-submit" type="submit">
-            Continue to WhatsApp <span aria-hidden="true">↗</span>
-          </button>
+          <div class="booking-actions">
+            <button
+              class="button form-submit"
+              type="submit"
+              value="whatsapp"
+            >
+              Book via WhatsApp <span aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="button button-call form-submit"
+              type="submit"
+              value="call"
+            >
+              Call 077 718 4568
+            </button>
+          </div>
           <p class="form-note">
-            Your message opens in WhatsApp for you to review and send.
+            Choose WhatsApp to send your details, or call to book by phone.
           </p>
         </form>
         <div class="booking-offer">
-          <img
-            class="booking-offer-poster"
-            src="assets/images/cristmasOffers.jpg"
-            alt="Current offer: 15% off beauty services, 20% off hair services, and a free haircut through December 31, 2026."
-          />
-          <div class="booking-contact">
-            <span>Prefer to call?</span>
-            <a href="tel:+94777184568">077 718 4568 ↗</a>
-          </div>
+          <button class="booking-offer-trigger" type="button">
+            <img
+              class="booking-offer-poster"
+              src="assets/images/cristmasOffers.jpg"
+              alt="Current offer: 15% off beauty services, 20% off hair services, and a free haircut through December 31, 2026."
+            />
+          </button>
         </div>
       </section>
 

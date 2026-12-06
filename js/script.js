@@ -68,6 +68,11 @@
     offerDialog
       .querySelector("[data-close-offer]")
       ?.addEventListener("click", () => offerDialog.close());
+    document
+      .querySelector(".booking-offer-trigger")
+      ?.addEventListener("click", () => {
+        if (!offerDialog.open) offerDialog.showModal();
+      });
     offerDialog.addEventListener("click", (event) => {
       if (event.target === offerDialog) offerDialog.close();
     });
@@ -188,6 +193,11 @@
     if (!service) {
       if (error) error.textContent = "Please choose a service.";
       form.elements.service.focus();
+      return;
+    }
+
+    if (event.submitter?.value === "call") {
+      window.location.href = "tel:+94777184568";
       return;
     }
 
