@@ -79,9 +79,8 @@
     document
       .querySelectorAll('a[href="#booking"]:not([data-close-offer])')
       .forEach((link) => {
-        link.addEventListener("click", (event) => {
+        link.addEventListener("click", () => {
           if (offerDialog.open) return;
-          event.preventDefault();
           offerDialog.showModal();
         });
       });
