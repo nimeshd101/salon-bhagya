@@ -1,4 +1,46 @@
 (() => {
+  const readPreference = (key, defaultValue) => {
+    try {
+      const value = window.localStorage.getItem(key);
+      return value === null ? defaultValue : value;
+    } catch (error) {
+      console.warn(`Unable to read preference "${key}".`, error);
+      return defaultValue;
+    }
+  };
+
+  const savePreference = (key, value) => {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (error) {
+      console.warn(`Unable to save preference "${key}".`, error);
+    }
+  };
+
+  const themeToggle = document.querySelector(".theme-toggle");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const storedTheme = readPreference("salon-bhagya-theme", "light");
+  const applyTheme = (theme) => {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light theme" : "Switch to dark theme",
+      );
+      themeToggle.title = dark ? "Switch to light theme" : "Switch to dark theme";
+    }
+    if (themeColor) themeColor.content = dark ? "#19151B" : "#FFFBFD";
+  };
+
+  applyTheme(storedTheme);
+  themeToggle?.addEventListener("click", () => {
+    const theme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    savePreference("salon-bhagya-theme", theme);
+  });
+
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
     heroVideo.addEventListener("canplay", () => {
@@ -23,8 +65,18 @@
   const snowfallLayer = document.querySelector(".snowfall-layer");
   if (snowToggle && snowfallLayer) {
     const snowStatus = snowToggle.querySelector(".snow-toggle-status");
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    const defaultThemeColor = themeColor?.content;
+    const snowEnabled =
+      readPreference("salon-bhagya-snowfall", "true") === "true";
+
+    const applySnowfall = (enabled) => {
+      snowToggle.setAttribute("aria-pressed", String(enabled));
+      snowToggle.setAttribute(
+        "aria-label",
+        enabled ? "Turn snowfall off" : "Turn snowfall on",
+      );
+      if (snowStatus) snowStatus.textContent = enabled ? "On" : "Off";
+      snowfallLayer.classList.toggle("is-active", enabled);
+    };
 
     for (let i = 0; i < 28; i += 1) {
       const snowflake = document.createElement("span");
@@ -44,19 +96,11 @@
       snowfallLayer.append(snowflake);
     }
 
+    applySnowfall(snowEnabled);
     snowToggle.addEventListener("click", () => {
       const enabled = snowToggle.getAttribute("aria-pressed") !== "true";
-      snowToggle.setAttribute("aria-pressed", String(enabled));
-      snowToggle.setAttribute(
-        "aria-label",
-        enabled ? "Turn snowfall off" : "Turn snowfall on",
-      );
-      if (snowStatus) snowStatus.textContent = enabled ? "On" : "Off";
-      document.body.classList.toggle("snow-mode", enabled);
-      snowfallLayer.classList.toggle("is-active", enabled);
-      if (themeColor && defaultThemeColor) {
-        themeColor.content = enabled ? "#F5FBFD" : defaultThemeColor;
-      }
+      applySnowfall(enabled);
+      savePreference("salon-bhagya-snowfall", String(enabled));
     });
   }
 
