@@ -307,6 +307,12 @@
   bookingConfirmation?.addEventListener("click", (event) => {
     if (event.target === bookingConfirmation) bookingConfirmation.close();
   });
+  messengerLink?.addEventListener("click", () => {
+    bookingConfirmation?.close();
+    form?.reset();
+    if (error) error.textContent = "";
+    window.location.hash = "home";
+  });
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
