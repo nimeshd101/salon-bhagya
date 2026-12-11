@@ -68,7 +68,7 @@
     showcaseVideos.length &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
-    let playbackTimer;
+    let playbackFrame;
     const pauseShowcaseVideos = () =>
       showcaseVideos.forEach((video) => video.pause());
     const isVideoVisible = (video) => {
@@ -86,23 +86,27 @@
       );
       return (visibleWidth * visibleHeight) / area >= 0.5;
     };
+    const updateShowcasePlayback = () => {
+      showcaseVideos.forEach((video) => {
+        if (isVideoVisible(video)) {
+          if (video.paused) {
+            video.play().catch((error) => {
+              if (
+                error.name !== "AbortError" &&
+                error.name !== "NotAllowedError"
+              ) {
+                console.warn("Unable to autoplay showcase video.", error);
+              }
+            });
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    };
     const scheduleShowcasePlayback = () => {
-      window.clearTimeout(playbackTimer);
-      pauseShowcaseVideos();
-      playbackTimer = window.setTimeout(() => {
-        showcaseVideos.forEach((video) => {
-          if (!isVideoVisible(video)) return;
-
-          video.play().catch((error) => {
-            if (
-              error.name !== "AbortError" &&
-              error.name !== "NotAllowedError"
-            ) {
-              console.warn("Unable to autoplay showcase video.", error);
-            }
-          });
-        });
-      }, 250);
+      window.cancelAnimationFrame(playbackFrame);
+      playbackFrame = window.requestAnimationFrame(updateShowcasePlayback);
     };
 
     window.addEventListener("scroll", scheduleShowcasePlayback, {
@@ -111,7 +115,7 @@
     window.addEventListener("resize", scheduleShowcasePlayback);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        window.clearTimeout(playbackTimer);
+        window.cancelAnimationFrame(playbackFrame);
         pauseShowcaseVideos();
       } else {
         scheduleShowcasePlayback();
