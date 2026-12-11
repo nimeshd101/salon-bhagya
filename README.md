@@ -2,6 +2,8 @@
 
 A responsive website for Salon Bhagya Unisex, featuring salon services, a photo gallery, contact details, and appointment booking.
 
+On mobile, the navigation menu opens with centered, touch-friendly rounded buttons for each page section.
+
 ## Project files
 
 - `index.html` — Home page, services, locations, and booking
