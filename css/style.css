@@ -618,7 +618,7 @@ h2 em {
 }
 
 .service-video-banner {
-  min-height: 340px;
+  min-height: 420px;
   margin: 0 0 24px;
   position: relative;
   overflow: hidden;
@@ -963,6 +963,62 @@ h2 em {
   line-height: 1;
   cursor: pointer;
 }
+.booking-confirmation {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 560px);
+  max-width: min(92vw, 560px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: clamp(24px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 70px #210c2380;
+}
+.booking-confirmation::backdrop {
+  background: #241122dc;
+  backdrop-filter: blur(3px);
+}
+.booking-confirmation > .eyebrow {
+  margin: 0 48px 12px 0;
+}
+.booking-confirmation h2 {
+  margin: 0;
+  font: clamp(32px, 5vw, 44px) / 1.05 var(--serif);
+}
+.booking-confirmation > p:not(.eyebrow) {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.booking-confirmation-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
+.booking-confirmation-actions > * {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.booking-confirmation-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--mulberry);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
 
 .lightbox {
   border: 0;
@@ -1164,7 +1220,10 @@ h2 em {
   width: 100%;
   justify-self: center;
   padding: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--paper);
+  box-shadow: 0 16px 40px rgba(59, 22, 54, 0.08);
 }
 .form-row {
   display: grid;
@@ -1176,8 +1235,9 @@ h2 em {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .booking-form label > span:first-child {
   color: var(--orchid);
@@ -1188,17 +1248,40 @@ h2 em {
   letter-spacing: 0.1em;
   color: var(--muted);
 }
+.booking-form .field-hint {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
 .booking-form input,
 .booking-form select,
 .booking-form textarea {
   width: 100%;
   min-height: 56px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 6px;
   background: var(--paper);
   padding: 14px;
   color: var(--ink);
   font-size: 15px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.booking-form input:focus-visible,
+.booking-form select:focus-visible,
+.booking-form textarea:focus-visible {
+  outline: 2px solid var(--orchid);
+  outline-offset: 1px;
+  border-color: var(--orchid);
+}
+.booking-form #branch {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .booking-form textarea {
   resize: vertical;
@@ -1209,7 +1292,7 @@ h2 em {
   color: var(--muted);
 }
 .message-label {
-  grid-column: span 1;
+  grid-column: 1 / -1;
 }
 .form-submit {
   width: 100%;
@@ -1224,6 +1307,7 @@ h2 em {
   min-width: 0;
   padding-inline: 12px;
   gap: 8px;
+  border-radius: 6px;
 }
 .button-call {
   background: var(--paper);
@@ -1569,8 +1653,147 @@ h2 em {
   color: white;
   font-weight: 700;
 }
+.developer-credit-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.developer-credit-trigger strong {
+  transition: color 0.2s ease;
+}
+.developer-credit-trigger:hover strong,
+.developer-credit-trigger:focus-visible strong {
+  color: var(--orchid);
+}
+.developer-profile {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 760px);
+  max-width: min(92vw, 760px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 70px #210c2380;
+}
+.developer-profile::backdrop {
+  background: #241122dc;
+  backdrop-filter: blur(4px);
+}
+.developer-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 40px);
+}
+.developer-profile-photo {
+  display: block;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 4px solid var(--orchid);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+.developer-profile-content .eyebrow {
+  margin: 0 44px 10px 0;
+}
+.developer-profile-content h2 {
+  margin: 0;
+  font: clamp(28px, 5vw, 42px) / 1.05 var(--serif);
+}
+.developer-profile-role {
+  margin: 10px 0 0;
+  color: var(--orchid);
+  font-size: 17px;
+  font-weight: 700;
+}
+.developer-profile-bio {
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.developer-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+.developer-profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.developer-profile-links a:hover,
+.developer-profile-links a:focus-visible {
+  border-color: var(--orchid);
+  background: var(--orchid);
+  color: white;
+}
+.developer-profile-links svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.developer-profile-links .brand-icon {
+  fill: currentColor;
+  stroke: none;
+}
+.developer-profile-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--mulberry);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .developer-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+  .developer-profile-photo {
+    width: min(48vw, 170px);
+  }
+  .developer-profile-content .eyebrow {
+    margin-right: 0;
+  }
+  .developer-profile-links {
+    justify-content: center;
+  }
+}
 
-.whatsapp-float {
+.messenger-float {
   position: fixed;
   right: 20px;
   bottom: 20px;
@@ -1583,20 +1806,20 @@ h2 em {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: #258a64;
+  background: #0084ff;
   color: white;
   box-shadow: 0 5px 22px #28102440;
   font-size: 13px;
   font-weight: 700;
   transition: transform 0.2s;
 }
-.whatsapp-float svg {
+.messenger-float svg {
   width: 25px;
   height: 25px;
   fill: currentColor;
   flex: 0 0 auto;
 }
-.whatsapp-float:hover {
+.messenger-float:hover {
   transform: scale(1.07);
 }
 .page-up {
@@ -2260,14 +2483,14 @@ h2 em {
     flex-direction: column;
     gap: 7px;
   }
-  .whatsapp-float {
+  .messenger-float {
     min-width: 52px;
     height: 52px;
     right: 14px;
     bottom: 14px;
     padding-inline: 15px;
   }
-  .whatsapp-float svg {
+  .messenger-float svg {
     width: 23px;
     height: 23px;
   }

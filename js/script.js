@@ -52,6 +52,65 @@
     });
   }
 
+  const showcaseVideos = [
+    ...document.querySelectorAll(".work-video-card video"),
+  ];
+  if (
+    showcaseVideos.length &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let playbackTimer;
+    const pauseShowcaseVideos = () =>
+      showcaseVideos.forEach((video) => video.pause());
+    const isVideoVisible = (video) => {
+      const rect = video.getBoundingClientRect();
+      const area = rect.width * rect.height;
+      if (!area) return false;
+
+      const visibleWidth = Math.max(
+        0,
+        Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0),
+      );
+      const visibleHeight = Math.max(
+        0,
+        Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0),
+      );
+      return (visibleWidth * visibleHeight) / area >= 0.5;
+    };
+    const scheduleShowcasePlayback = () => {
+      window.clearTimeout(playbackTimer);
+      pauseShowcaseVideos();
+      playbackTimer = window.setTimeout(() => {
+        showcaseVideos.forEach((video) => {
+          if (!isVideoVisible(video)) return;
+
+          video.play().catch((error) => {
+            if (
+              error.name !== "AbortError" &&
+              error.name !== "NotAllowedError"
+            ) {
+              console.warn("Unable to autoplay showcase video.", error);
+            }
+          });
+        });
+      }, 250);
+    };
+
+    window.addEventListener("scroll", scheduleShowcasePlayback, {
+      passive: true,
+    });
+    window.addEventListener("resize", scheduleShowcasePlayback);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        window.clearTimeout(playbackTimer);
+        pauseShowcaseVideos();
+      } else {
+        scheduleShowcasePlayback();
+      }
+    });
+    scheduleShowcasePlayback();
+  }
+
   const pageUp = document.querySelector(".page-up");
   if (pageUp) {
     const updatePageUp = () => {
@@ -201,6 +260,19 @@
     if (lightboxImage) lightboxImage.src = "";
   });
 
+  const developerProfile = document.querySelector("#developer-profile-dialog");
+  if (developerProfile) {
+    document
+      .querySelector(".developer-credit-trigger")
+      ?.addEventListener("click", () => developerProfile.showModal());
+    developerProfile
+      .querySelector(".developer-profile-close")
+      ?.addEventListener("click", () => developerProfile.close());
+    developerProfile.addEventListener("click", (event) => {
+      if (event.target === developerProfile) developerProfile.close();
+    });
+  }
+
   // Pre-select service when clicking a card link
   document.querySelectorAll(".card-link[data-service]").forEach((link) => {
     link.addEventListener("click", () => {
@@ -209,9 +281,23 @@
     });
   });
 
-  // WhatsApp booking form submission
+  // Messenger booking form submission
   const form = document.querySelector("#booking-form");
   const error = document.querySelector("#form-error");
+  const bookingConfirmation = document.querySelector("#booking-confirmation");
+  const messengerLink = document.querySelector("#open-messenger");
+  const dayInput = form?.querySelector("#day");
+  const formatLocalDate = (date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+  if (dayInput) dayInput.min = formatLocalDate(new Date());
+
+  bookingConfirmation
+    ?.querySelector("#booking-confirmation-close")
+    ?.addEventListener("click", () => bookingConfirmation.close());
+  bookingConfirmation?.addEventListener("click", (event) => {
+    if (event.target === bookingConfirmation) bookingConfirmation.close();
+  });
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -219,13 +305,26 @@
 
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
+    const mobile = String(data.get("mobile") || "").trim();
     const branch = String(data.get("branch") || "").trim();
     const service = String(data.get("service") || "").trim();
+    const preferredDay = String(data.get("day") || "").trim();
+    const preferredTime = String(data.get("time") || "").trim();
+    const message = String(data.get("message") || "")
+      .trim()
+      .replace(/\s+/g, " ");
 
     if (name.length < 2) {
       if (error)
         error.textContent = "Please enter your name (at least 2 characters).";
       form.elements.name.focus();
+      return;
+    }
+    if (!/^07\d{8}$/.test(mobile)) {
+      if (error)
+        error.textContent =
+          "Enter a valid 10-digit mobile number starting with 07.";
+      form.elements.mobile.focus();
       return;
     }
     if (!branch) {
@@ -238,26 +337,75 @@
       form.elements.service.focus();
       return;
     }
+    if (!preferredDay) {
+      if (error) error.textContent = "Please choose an appointment date.";
+      form.elements.day.focus();
+      return;
+    }
+    if (preferredDay < formatLocalDate(new Date())) {
+      if (error) error.textContent = "Choose a date that is today or later.";
+      form.elements.day.focus();
+      return;
+    }
+    if (!preferredTime) {
+      if (error) error.textContent = "Please choose an appointment time.";
+      form.elements.time.focus();
+      return;
+    }
+    if (preferredTime < "09:00" || preferredTime > "19:00") {
+      if (error)
+        error.textContent = "Choose a time between 9:00 AM and 7:00 PM.";
+      form.elements.time.focus();
+      return;
+    }
+    if (new Date(`${preferredDay}T${preferredTime}`) <= new Date()) {
+      if (error)
+        error.textContent = "Please choose an appointment time in the future.";
+      form.elements.time.focus();
+      return;
+    }
 
     if (event.submitter?.value === "call") {
       window.location.href = "tel:+94777184568";
       return;
     }
 
+    const dayDate = new Date(`${preferredDay}T00:00:00`);
+    const formattedDay = dayDate.toLocaleDateString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+    const [hours, minutes] = preferredTime.split(":").map(Number);
+    const timeDate = new Date();
+    timeDate.setHours(hours, minutes, 0, 0);
+    const formattedTime = timeDate.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+    });
+
     const fields = [
-      "Hello Salon Bhagya! I'd like to enquire about an appointment.",
+      "Hello Salon Bhagya,",
+      "",
+      "I would like to enquire about an appointment.",
+      "",
       `Name: ${name}`,
+      `Mobile: ${mobile}`,
       `Branch: ${branch}`,
       `Service: ${service}`,
-      `Preferred day: ${String(data.get("day") || "").trim() || "Not specified"}`,
-      `Preferred time: ${String(data.get("time") || "").trim() || "Not specified"}`,
-      `Message: ${String(data.get("message") || "").trim() || "None"}`,
+      `Preferred date: ${formattedDay}`,
+      `Preferred time: ${formattedTime}`,
+      ...(message ? [`Additional details: ${message}`] : []),
+      "",
+      "Thank you.",
     ];
 
-    window.open(
-      `https://wa.me/94777184568?text=${encodeURIComponent(fields.join("\n"))}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+    const appointmentMessage = fields.join("\r\n");
+    if (messengerLink) {
+      const encodedMessage = encodeURIComponent(appointmentMessage);
+      messengerLink.href = `https://m.me/BhagyaSalon?text=${encodedMessage}`;
+    }
+    if (bookingConfirmation && !bookingConfirmation.open)
+      bookingConfirmation.showModal();
   });
 })();
