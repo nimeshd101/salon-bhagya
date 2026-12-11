@@ -110,6 +110,60 @@ textarea:focus-visible {
   z-index: 20;
   border-bottom: 1px solid rgba(59, 22, 54, 0.08);
   backdrop-filter: blur(14px);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.site-header.is-scrolled {
+  background: #3b1636;
+  color: #fff;
+  border-bottom-color: #ffffff24;
+  box-shadow: 0 8px 24px #24112224;
+}
+.site-header.is-scrolled .primary-nav > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  background: #ffffff12;
+  color: #fff;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.site-header.is-scrolled .primary-nav > a:not(.button):hover,
+.site-header.is-scrolled .primary-nav > a:not(.button):focus-visible {
+  border-color: #f7c7df;
+  background: #ffffff2b;
+  color: #fff;
+}
+.site-header.is-scrolled .primary-nav > a:not(.button)::after {
+  display: none;
+}
+.site-header.is-scrolled .theme-toggle {
+  border-color: #ffffff60;
+  background: #ffffff;
+  color: #3b1636;
+}
+@media (max-width: 650px) {
+  .site-header.is-scrolled .menu-toggle span {
+    background: #fff;
+  }
+  .site-header.is-scrolled .primary-nav {
+    background: #3b1636;
+    color: #fff;
+    border-bottom-color: #ffffff24;
+  }
+  .site-header.is-scrolled .primary-nav > a:not(.button) {
+    justify-content: center;
+    min-height: 46px;
+    border-bottom-color: #ffffff45;
+  }
 }
 .seasonal-ticker {
   position: relative;
@@ -2137,20 +2191,31 @@ h2 em {
     box-shadow: 0 12px 20px #3b163610;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
+    gap: 8px;
   }
   .primary-nav.open {
     display: flex;
   }
   .primary-nav > a:not(.button) {
-    min-height: 48px;
+    min-height: 46px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--line);
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--blush);
     font-size: 14px;
+    text-align: center;
+  }
+  .primary-nav > a:not(.button)::after {
+    display: none;
   }
   .primary-nav .button {
-    margin-top: 14px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    border-radius: 999px;
   }
   .hero {
     padding: 43px 23px 68px;

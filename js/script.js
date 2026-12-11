@@ -41,6 +41,15 @@
     savePreference("salon-bhagya-theme", theme);
   });
 
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    const updateHeaderOnScroll = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 10);
+    };
+    window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+    updateHeaderOnScroll();
+  }
+
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
     heroVideo.addEventListener("canplay", () => {
